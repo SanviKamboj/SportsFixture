@@ -1,0 +1,134 @@
+/* @import "tailwindcss"; */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  body {
+    @apply bg-pitch-950 text-slate-200 font-body antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 0%, rgba(0,201,110,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(0,201,110,0.04) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-pitch-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-pitch-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-turf-500; }
+}
+
+@layer components {
+  .card {
+    @apply bg-pitch-900 border border-pitch-700 rounded-xl;
+  }
+  
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-turf-500/40 hover:shadow-lg hover:shadow-turf-500/5;
+  }
+
+  .btn-primary {
+    @apply bg-turf-500 hover:bg-turf-400 text-pitch-950 font-semibold px-4 py-2 rounded-lg transition-all duration-150 text-sm font-body flex items-center gap-2 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-pitch-800 hover:bg-pitch-700 text-slate-200 border border-pitch-600 hover:border-pitch-500 font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm font-body flex items-center gap-2 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply text-slate-400 hover:text-turf-400 hover:bg-pitch-800 px-3 py-2 rounded-lg transition-all duration-150 text-sm flex items-center gap-2 cursor-pointer;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono font-medium;
+  }
+
+  .badge-green { @apply badge bg-turf-500/15 text-turf-400 border border-turf-500/30; }
+  .badge-amber { @apply badge bg-amber-400/15 text-amber-400 border border-amber-400/30; }
+  .badge-red   { @apply badge bg-crimson-500/15 text-crimson-500 border border-crimson-500/30; }
+  .badge-slate { @apply badge bg-pitch-800 text-slate-400 border border-pitch-600; }
+  .badge-blue  { @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/30; }
+
+  .input {
+    @apply bg-pitch-800 border border-pitch-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-turf-500/60 focus:ring-1 focus:ring-turf-500/30 transition-all duration-150 w-full;
+  }
+
+  .label {
+    @apply text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .section-heading {
+    @apply font-display text-2xl font-bold text-white uppercase tracking-wider;
+  }
+
+  .stat-number {
+    @apply font-display text-4xl font-bold text-white leading-none;
+  }
+
+  .divider {
+    @apply border-t border-pitch-700;
+  }
+
+  .table-row {
+    @apply border-b border-pitch-800 hover:bg-pitch-800/50 transition-colors duration-100;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-turf-500/15 text-turf-400 border border-turf-500/25;
+  }
+
+  .nav-link-inactive {
+    @apply nav-link text-slate-400 hover:text-slate-200 hover:bg-pitch-800;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-turf-400 to-turf-300 bg-clip-text text-transparent;
+  }
+  
+  .glow-turf {
+    box-shadow: 0 0 20px rgba(0, 201, 110, 0.2);
+  }
+
+  .pitch-lines {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(0,201,110,0.04) 59px,
+        rgba(0,201,110,0.04) 60px
+      );
+  }
+}
+
+/* Transition animations */
+.page-enter {
+  animation: fadeSlideIn 0.2s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
