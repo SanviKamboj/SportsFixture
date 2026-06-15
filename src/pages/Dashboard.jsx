@@ -34,7 +34,7 @@ export default function Dashboard() {
               {active.length} tournament{active.length !== 1 ? 's' : ''} live
             </span>
           </div>
-          <h1 className="font-display text-5xl font-black text-black uppercase tracking-wider mb-2">
+          <h1 className="font-display text-5xl font-black text-white uppercase tracking-wider mb-2">
             Welcome back,<br /><span className="text-gradient">Admin</span>
           </h1>
           <p className="text-slate-400 text-sm max-w-md">
